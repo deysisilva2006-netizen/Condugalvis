@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Condugalvis 2</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+    <!-- FONDO CON OVERLAY -->
+    <div id="page-bg">
+
+        <!-- CARD LOGIN -->
+        <div id="login-card">
+            <a href="index.html" class="logo-btn">
+    <img src="img/Logo_-3 1.png" alt="Logo Condugalvis">
+</a>
+            <h1>INICIAR SESIÓN</h1>
+
+            <div class="input-group">
+                <input type="email" placeholder="Correo">
+                <i class="fa-regular fa-envelope"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Contraseña">
+                <i class="fa-regular fa-eye" id="toggle-pass"></i>
+            </div>
+
+            <div class="login-opciones">
+                <label class="recordar">
+                    <input type="checkbox"> Recordar
+                </label>
+                <a href="#" class="olvido">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="button" id="btn-login">Ingresar</button>
+
+            <div class="login-footer">
+                <span>No tienes una cuenta?</span>
+                <a href="#">Registrarse</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Toggle mostrar/ocultar contraseña
+        const togglePass = document.getElementById('toggle-pass');
+        const passwordInput = document.getElementById('password');
+
+        togglePass.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                togglePass.classList.remove('fa-eye');
+                togglePass.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                togglePass.classList.remove('fa-eye-slash');
+                togglePass.classList.add('fa-eye');
+            }
+        });
+    </script>
+
+</body>
+</html>

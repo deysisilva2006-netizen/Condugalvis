@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Archivo+Black&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Archivo Black", sans-serif;
+}
+
+:root {
+    --rojo: #B40003;
+    --rojo-oscuro: #7a0002;
+    --negro: #000000;
+    --blanco: #ffffff;
+    --gris-nav: #0d0d0d;
+    --gris-input: #2b2b2b;
+    --gris-borde: #3a3a3a;
+}
+
+/* =============================================
+   NAV
+============================================= */
+
+
+nav #logo img {
+    width: 160px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 0;
+}
+
+nav ul a {
+    margin: 0 14px;
+    color: var(--blanco);
+    text-decoration: none;
+    font-family: "Exo 2", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+nav ul a:hover {
+    color: var(--rojo);
+    border-bottom: 2px solid var(--rojo);
+}
+
+
+/* =============================================
+   FONDO
+============================================= */
+#page-bg {
+    width: 100%;
+    min-height: 100vh;
+    background: url("../img/Login.png") center center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px;
+    position: relative;
+}
+
+#page-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 0;
+}
+
+/* =============================================
+   CARD LOGIN
+============================================= */
+#login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(20, 20, 20, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #2e2e2e;
+    padding: 44px 36px 36px;
+    margin: 20px;
+}
+
+.logo-btn {
+    display: flex;
+    justify-content: center; /* centra horizontal */
+    align-items: center;
+    margin: 0px auto; /* separa del resto */
+    width: fit-content;
+
+}
+
+.logo-btn img {
+    width: 120px; /* ajusta el tamaño (puedes probar 100px, 150px, etc) */
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* efecto tipo botón */
+.logo-btn img:hover {
+    transform: scale(1.1); /* agranda un poquito al pasar el mouse */
+}
+#login-card h1 {
+    font-family: "Exo 2", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--blanco);
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+/* =============================================
+   INPUTS
+============================================= */
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-group input {
+    width: 100%;
+    background: var(--gris-input);
+    border: 1px solid var(--gris-borde);
+    border-radius: 0;
+    padding: 14px 46px 14px 16px;
+    color: var(--blanco);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #888;
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    border-color: var(--rojo);
+    background: #222;
+}
+
+.input-group i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.input-group i:hover {
+    color: var(--blanco);
+}
+
+/* =============================================
+   OPCIONES (Recordar / Olvidaste)
+============================================= */
+.login-opciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.recordar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blanco);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.recordar input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--rojo);
+    cursor: pointer;
+}
+
+.olvido {
+    color: #aaa;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.olvido:hover {
+    color: var(--rojo);
+}
+
+/* =============================================
+   BOTÓN
+============================================= */
+#btn-login {
+    width: 100%;
+    background: var(--rojo);
+    color: var(--blanco);
+    border: 2px solid var(--rojo);
+    padding: 15px;
+    font-family: "Exo 2", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 22px;
+    border-radius: 0;
+}
+
+#btn-login:hover {
+    background: transparent;
+    color: var(--rojo);
+}
+
+/* =============================================
+   FOOTER DEL CARD
+============================================= */
+.login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.login-footer span {
+    color: #888;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 13px;
+}
+
+.login-footer a {
+    color: var(--blanco);
+    font-family: "Exo 2", sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--rojo);
+    padding-bottom: 2px;
+    transition: 0.3s;
+}
+
+.login-footer a:hover {
+    color: var(--rojo);
+}
+
+.login-box {
+    width: 350px;
+    padding: 30px;
+    margin: auto;
+    
+    /* efecto transparente blanquito */
+    background: #ffffff;
+    
+    /* desenfoque del fondo */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* bordes redondeados */
+    border-radius: 20px;
+    
+    /* borde suave */
+    border: 1px solid #ffffff(255, 255, 255, 0.2);
+    
+    /* sombra para que resalte */
+    box-shadow: 0 8px 32px #ffffff(0, 0, 0, 0.3);
+}
